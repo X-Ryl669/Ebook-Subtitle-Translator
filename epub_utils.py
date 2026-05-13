@@ -104,6 +104,8 @@ class OEBBook:
         metadata_elem = root.find('.//opf:metadata', namespaces=NAMESPACES)
         if metadata_elem is not None:
             for elem in metadata_elem:
+                if not isinstance(elem.tag, str):
+                    continue
                 tag = etree.QName(elem).localname
                 self.metadata[tag] = elem.text
 
